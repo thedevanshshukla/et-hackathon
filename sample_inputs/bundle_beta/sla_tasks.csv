@@ -1,0 +1,4 @@
+task,deadline_hours,progress,penalty
+Priority Rollout,1,40,50000
+Custom Integration,3,55,28000
+Quarterly Report,10,85,12000

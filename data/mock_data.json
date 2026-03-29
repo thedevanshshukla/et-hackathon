@@ -1,0 +1,15 @@
+{
+  "transactions": [
+    {"id": 1, "vendor": "ABC Ltd", "invoice": "INV001", "amount": 25000, "time": "10:00"},
+    {"id": 2, "vendor": "ABC Ltd", "invoice": "INV001", "amount": 25000, "time": "10:05"},
+    {"id": 3, "vendor": "XYZ Corp", "invoice": "INV002", "amount": 15000, "time": "11:00"}
+  ],
+  "resources": [
+    {"name": "Server A", "cost": 10000, "utilization": 0.2},
+    {"name": "Server B", "cost": 8000, "utilization": 0.75}
+  ],
+  "sla_tasks": [
+    {"task": "Delivery A", "deadline_hours": 2, "progress": 60, "penalty": 20000},
+    {"task": "Delivery B", "deadline_hours": 24, "progress": 80, "penalty": 10000}
+  ]
+}

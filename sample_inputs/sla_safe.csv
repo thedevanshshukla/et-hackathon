@@ -1,0 +1,9 @@
+task,deadline_hours,progress,penalty
+Renewal Pack,6,75,15000
+Compliance Note,12,90,12000
+Migration Window,8,82,20000
+Forecast Audit,20,65,16000
+Customer Migration B,4,58,30000
+Payroll Reconciliation,10,70,25000
+Content Publish Queue,16,88,9000
+Vendor API Switch,5,52,22000

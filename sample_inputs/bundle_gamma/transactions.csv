@@ -1,0 +1,13 @@
+id,vendor,invoice,amount,time
+401,Greenway Foods,INV9001,14200,08:10
+402,Greenway Foods,INV9002,19350,08:50
+403,Nimbus Infra,INV9003,72000,09:15
+404,Nimbus Infra,INV9003,72000,09:19
+405,Riverstone Health,INV9004,28100,09:40
+406,BlueRail Transit,INV9005,36400,10:05
+407,BlueRail Transit,INV9005,36400,10:09
+408,Quantum Office,INV9006,11800,10:22
+409,Vertex Labs,INV9007,45200,11:00
+410,Sunpeak Media,INV9009,8700,11:40
+411,HarborTel,INV9010,22600,12:30
+412,HarborTel,INV9010,22600,12:34

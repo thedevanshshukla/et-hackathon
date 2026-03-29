@@ -1,0 +1,4 @@
+name,cost,utilization
+App Server East,12000,0.54
+App Server West,12500,0.61
+DB Replica,15000,0.58

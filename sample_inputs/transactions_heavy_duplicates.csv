@@ -1,0 +1,6 @@
+id,vendor,invoice,amount,time
+11,Northwind Energy,INV110,82000,08:15
+12,Northwind Energy,INV110,82000,08:21
+13,CloudAxis,INV111,43000,09:05
+14,CloudAxis,INV111,43000,09:07
+15,FleetPro,INV112,17000,10:00

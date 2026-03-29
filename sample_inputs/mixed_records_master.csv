@@ -1,0 +1,15 @@
+record_type,id,vendor,invoice,amount,time,name,cost,utilization,task,deadline_hours,progress,penalty
+transactions,501,ABC Ltd,INV5001,25000,10:00,,,,,,,
+transactions,502,ABC Ltd,INV5001,25000,10:04,,,,,,,
+transactions,503,NorthPeak Logistics,INV5002,42000,10:30,,,,,,,
+transactions,504,NorthPeak Logistics,INV5002,42000,10:36,,,,,,,
+transactions,505,HelioWorks,INV5003,19500,11:15,,,,,,,
+resources,,,,,,Server A,10000,0.20,,,,
+resources,,,,,,Server B,8000,0.75,,,,
+resources,,,,,,Analytics Sandbox,9200,0.28,,,,
+resources,,,,,,Backup Storage Node,6500,0.19,,,,
+resources,,,,,,ML Inference Box,18500,0.29,,,,
+sla_tasks,,,,,,,,,Delivery A,2,60,20000
+sla_tasks,,,,,,,,,Priority Upgrade,3,45,35000
+sla_tasks,,,,,,,,,Regulatory Export,1,55,42000
+sla_tasks,,,,,,,,,Partner Onboarding,18,78,14000

@@ -1,0 +1,28 @@
+[transactions]
+id,vendor,invoice,amount,time
+601,Greenway Foods,INV6001,14200,08:10
+602,Nimbus Infra,INV6002,72000,09:15
+603,Nimbus Infra,INV6002,72000,09:19
+604,BlueRail Transit,INV6003,36400,10:05
+605,BlueRail Transit,INV6003,36400,10:09
+606,HarborTel,INV6004,22600,12:30
+607,HarborTel,INV6004,22600,12:34
+
+[resources]
+name,cost,utilization
+API Gateway East,14500,0.71
+Dev Sandbox A,6200,0.14
+Data Lake Worker 1,17300,0.36
+Legacy ERP VM,9200,0.21
+Print Service Host,4100,0.12
+Backup Coordinator,5400,0.09
+Warehouse Scanner Sync,7600,0.44
+
+[sla_tasks]
+task,deadline_hours,progress,penalty
+International Shipment A,2,48,38000
+Claims Settlement Batch,3,54,42000
+Data Residency Export,1,66,55000
+Store Launch Prep,5,57,26000
+Customs Filing Pack,4,61,31000
+Marketplace Sync,14,83,12000

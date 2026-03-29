@@ -1,0 +1,12 @@
+name,cost,utilization
+Server A,10000,0.20
+Server B,8000,0.75
+API Node 1,12500,0.33
+API Node 2,12600,0.38
+Warehouse VM,9200,0.41
+Analytics Cluster 1,22000,0.87
+Backup Storage Node,6500,0.19
+Billing Worker,7800,0.46
+ML Inference Box,18500,0.29
+Internal Tools VM,5900,0.24
+CDN Cache Edge,11200,0.68

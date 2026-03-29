@@ -1,0 +1,4 @@
+id,vendor,invoice,amount,time
+101,ABC Ltd,INV900,25000,09:00
+102,ABC Ltd,INV900,25000,09:03
+103,XYZ Corp,INV901,15000,09:30

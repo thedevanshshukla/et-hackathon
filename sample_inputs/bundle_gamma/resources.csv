@@ -1,0 +1,15 @@
+name,cost,utilization
+API Gateway East,14500,0.71
+API Gateway West,14600,0.69
+Dev Sandbox A,6200,0.14
+Dev Sandbox B,6150,0.18
+Data Lake Worker 1,17300,0.36
+Data Lake Worker 2,17400,0.34
+Search Replica East,13200,0.41
+Search Replica West,13300,0.38
+Legacy ERP VM,9200,0.21
+Analytics Notebook Hub,8800,0.57
+Print Service Host,4100,0.12
+Kubernetes Test Node,10900,0.27
+Backup Coordinator,5400,0.09
+Warehouse Scanner Sync,7600,0.44

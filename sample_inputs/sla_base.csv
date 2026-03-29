@@ -1,0 +1,9 @@
+task,deadline_hours,progress,penalty
+Delivery A,2,60,20000
+Delivery B,24,80,10000
+Priority Upgrade,3,45,35000
+Finance Close Pack,6,72,18000
+Regulatory Export,1,55,42000
+Partner Onboarding,18,78,14000
+Emergency Patch Rollout,2,35,50000
+CX Dashboard Refresh,30,82,9000

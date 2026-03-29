@@ -1,0 +1,11 @@
+name,cost,utilization
+Batch Worker A,7000,22%
+Batch Worker B,6500,18%
+Render Farm 1,20000,91%
+Legacy App Server,12000,34%
+Compliance Archive VM,5600,12%
+CRM Sync Host,8400,47%
+Nightly Jobs Node,9600,29%
+Testing Runner Pool,7300,25%
+Vision Pipeline GPU,31500,64%
+Kiosk Management VM,6100,17%

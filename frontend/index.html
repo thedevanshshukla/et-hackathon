@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoCFO</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="bg-orb orb-one"></div>
+      <div class="bg-orb orb-two"></div>
+      <div class="bg-grid"></div>
+
+      <header class="brand-hero">
+        <p class="eyebrow">Enterprise Cost Intelligence</p>
+        <div class="brand-lockup">
+          <div class="brand-rings">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <h1>AutoCFO</h1>
+        </div>
+        <p class="hero-subtitle">AI cost intelligence, governed approvals, and autonomous action in one polished SaaS control layer.</p>
+        <div class="policy-strip centered">
+          <span class="policy-chip">Auto-approve threshold: 90% confidence</span>
+          <span class="policy-chip ghost">Manual review below threshold</span>
+          <span class="policy-chip ghost">Demo presets available</span>
+        </div>
+        <div class="hero-actions horizontal">
+          <label class="toggle-card">
+            <span>Auto Mode During Analysis</span>
+            <input id="autoMode" type="checkbox" />
+          </label>
+          <div class="action-grid centered-actions">
+            <button id="loadBtn" class="secondary">Load Default Dataset</button>
+            <button id="analyzeBtn">Run AI Analysis</button>
+            <button id="autoApproveBtn" class="dark">Auto Approve Remaining</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="summary-grid">
+          <article class="summary-card accent-blue">
+            <span>Detected Leakage</span>
+            <strong id="leakageValue">&#8377;0</strong>
+            <p>Fixed baseline for the current analysis run.</p>
+          </article>
+          <article class="summary-card accent-green">
+            <span>Total Savings</span>
+            <strong id="savingsValue">&#8377;0</strong>
+            <p>Realized through approvals and execution.</p>
+          </article>
+          <article class="summary-card accent-amber">
+            <span>At Risk Amount</span>
+            <strong id="riskValue">&#8377;0</strong>
+            <p>Live unresolved exposure after every action.</p>
+          </article>
+        </section>
+
+        <section class="panel preset-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Demo Presets</p>
+              <h2>Quick-start datasets for live demos</h2>
+            </div>
+          </div>
+          <div class="preset-layout">
+            <div>
+              <p class="panel-copy">A demo preset is just a ready-made sample dataset. Pick one preset to instantly load a curated scenario instead of uploading files manually.</p>
+              <p id="scenarioDescription" class="status-copy">Choose a preset to preview what it contains.</p>
+            </div>
+            <div class="preset-controls">
+              <select id="scenarioSelect"></select>
+              <button id="loadScenarioBtn" class="secondary">Load Preset</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="briefing-layout">
+          <section class="panel briefing-panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="section-kicker">Executive Briefing</p>
+                <h2>What matters right now</h2>
+              </div>
+            </div>
+            <div class="briefing-body">
+              <p id="briefingHeadline" class="briefing-headline">Load a preset or upload files to generate an executive summary.</p>
+              <p id="briefingNarrative" class="briefing-copy">AutoCFO will summarize leak concentration, automation eligibility, and the best next action for the demo walkthrough.</p>
+              <div class="briefing-stats">
+                <div class="mini-stat"><span>Auto-Eligible</span><strong id="autoEligibleCount">0</strong></div>
+                <div class="mini-stat"><span>Manual Review</span><strong id="manualReviewCount">0</strong></div>
+                <div class="mini-stat"><span>Executed</span><strong id="executedCount">0</strong></div>
+                <div class="mini-stat"><span>Highest Priority</span><strong id="highestPriorityLabel">None</strong></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="charts-grid">
+            <section class="panel chart-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="section-kicker">Leakage Mix</p>
+                  <h2>Exposure by category</h2>
+                </div>
+              </div>
+              <div id="categoryChart" class="metric-chart empty-chart">Run analysis to visualize leakage concentration.</div>
+            </section>
+
+            <section class="panel chart-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="section-kicker">Action Readiness</p>
+                  <h2>Automation vs review</h2>
+                </div>
+              </div>
+              <div id="readinessChart" class="metric-chart empty-chart">Charts will update after the first analysis run.</div>
+            </section>
+          </section>
+        </section>
+
+        <section class="main-grid">
+          <div class="stack-column">
+            <section class="panel intake-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="section-kicker">Data Intake</p>
+                  <h2>Bring in mixed CSV or PDF files</h2>
+                </div>
+                <span id="datasetBadge" class="badge">Built-in mock dataset</span>
+              </div>
+
+              <div class="intake-layout">
+                <div>
+                  <p class="panel-copy">Supported inputs include one-file mixed datasets using <code>record_type</code>, section-based files like <code>[transactions]</code>, <code>[resources]</code>, and <code>[sla_tasks]</code>, or multiple uploaded files together.</p>
+                  <input id="fileInput" class="file-input" type="file" multiple accept=".csv,.pdf" />
+                  <div class="button-row">
+                    <button id="uploadBtn">Upload Files</button>
+                    <a class="sample-link" href="/samples" target="_blank" rel="noreferrer">Open Sample Library</a>
+                  </div>
+                  <p id="uploadStatus" class="status-copy">No uploaded files yet.</p>
+                </div>
+
+                <div class="stats-card">
+                  <div class="stat-row"><span>Transactions</span><strong id="transactionCount">0</strong></div>
+                  <div class="stat-row"><span>Resources</span><strong id="resourceCount">0</strong></div>
+                  <div class="stat-row"><span>SLA Tasks</span><strong id="slaCount">0</strong></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel issues-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="section-kicker">Decision Queue</p>
+                  <h2>Detected issues</h2>
+                </div>
+                <span id="issueCount" class="badge">0 issues</span>
+              </div>
+              <div id="issuesList" class="issues-list empty-state">Load a dataset and run analysis to populate the decision queue.</div>
+            </section>
+          </div>
+
+          <div class="stack-column right-column">
+            <section class="panel outcomes-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="section-kicker">Execution Outcomes</p>
+                  <h2>Financial results</h2>
+                </div>
+              </div>
+              <div class="outcome-grid">
+                <article class="outcome-card">
+                  <span>Duplicate Payment Fixed</span>
+                  <strong id="duplicateSaved">&#8377;0</strong>
+                </article>
+                <article class="outcome-card">
+                  <span>Idle Resource Saved</span>
+                  <strong id="idleSaved">&#8377;0</strong>
+                </article>
+                <article class="outcome-card">
+                  <span>SLA Risk Prevented</span>
+                  <strong id="slaSaved">&#8377;0</strong>
+                </article>
+                <article class="outcome-card total-card">
+                  <span>Total Saved</span>
+                  <strong id="totalSaved">&#8377;0</strong>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel audit-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="section-kicker">Audit Trail</p>
+                  <h2>Action history</h2>
+                </div>
+              </div>
+              <div id="auditLog" class="audit-log"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">Created by Team DNA Paradox</footer>
+    </div>
+
+    <template id="issueTemplate">
+      <article class="issue-card">
+        <div class="issue-top">
+          <div class="issue-heading-row">
+            <div>
+              <h3 class="issue-title"></h3>
+              <p class="issue-description"></p>
+            </div>
+            <div class="issue-badges">
+              <span class="priority-pill"></span>
+              <span class="status-pill"></span>
+            </div>
+          </div>
+        </div>
+        <div class="issue-metrics">
+          <div>
+            <span>Impact</span>
+            <strong class="issue-impact"></strong>
+          </div>
+          <div>
+            <span>Confidence</span>
+            <strong class="issue-confidence"></strong>
+          </div>
+          <div>
+            <span>Recommended Action</span>
+            <strong class="issue-decision"></strong>
+          </div>
+        </div>
+        <details class="reason-panel">
+          <summary>View Reason</summary>
+          <p class="issue-reason"></p>
+          <div class="rules-wrap"></div>
+        </details>
+        <div class="issue-actions">
+          <button class="approve-btn">Approve Action</button>
+          <button class="reject-btn secondary">Reject</button>
+        </div>
+        <div class="execution-note"></div>
+      </article>
+    </template>
+
+    <template id="auditTemplate">
+      <details class="audit-entry">
+        <summary>
+          <span class="audit-summary"></span>
+          <span class="audit-meta"></span>
+        </summary>
+        <div class="audit-detail-body"></div>
+      </details>
+    </template>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

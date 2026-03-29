@@ -1,0 +1,5 @@
+id,vendor,invoice,amount,time
+31,ABC Ltd,INV301,25000,09:10
+32,ABC Ltd,INV301,25000,09:13
+33,ABC Ltd,INV302,14000,09:55
+34,Vertex Works,INV303,19000,11:00
